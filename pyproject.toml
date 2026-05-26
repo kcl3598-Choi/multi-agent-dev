@@ -1,0 +1,39 @@
+[project]
+name = "multi-agent-dev"
+version = "0.1.0"
+description = "Claude Code orchestrator with Codex/Gemini CLI sub-agents"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RET", "S"]
+ignore = ["S101"]  # allow assert in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+".claude/hooks/*" = ["S603", "S607"]  # subprocess to local CLIs is intentional
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+exclude = ["tests/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+source = [".claude/hooks"]
+

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv *)",
+      "Bash(ruff *)",
+      "Bash(mypy *)",
+      "Bash(pytest *)",
+      "Bash(python *)",
+      "Bash(codex *)",
+      "Bash(gemini *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(rm -rf /*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "uv run python .claude/hooks/agent-router.py"}]}
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{"type": "command", "command": "uv run python .claude/hooks/check-codex-before-write.py"}]
+      },
+      {
+        "matcher": "WebFetch|WebSearch",
+        "hooks": [{"type": "command", "command": "uv run python .claude/hooks/suggest-gemini-research.py"}]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [{"type": "command", "command": "uv run python .claude/hooks/check-codex-after-plan.py"}]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{"type": "command", "command": "uv run python .claude/hooks/post-implementation-review.py"}]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [{"type": "command", "command": "uv run python .claude/hooks/post-test-analysis.py"}]
+      }
+    ]
+  }
+}

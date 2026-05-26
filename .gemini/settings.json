@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3-pro-preview",
+  "temperature": 0.4,
+  "maxOutputTokens": 4096,
+  "systemInstructionPath": "./GEMINI.md",
+  "contextPaths": [
+    "../.claude/rules",
+    "../.claude/docs/DESIGN.md"
+  ],
+  "safety": {
+    "blockHarm": true
+  }
+}
